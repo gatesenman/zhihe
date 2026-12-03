@@ -10,6 +10,7 @@
     "dev": "electron-vite dev",
     "build": "electron-vite build",
     "typecheck": "tsc --noEmit",
+    "test:node": "node --test tests/node/*.node-test.mjs",
     "dist:win": "npm run build && electron-builder --win nsis"
   },
   "devDependencies": {

@@ -5,12 +5,12 @@ export function localExtract(text: string): Facts {
   const g = (re: RegExp) => text.match(re)?.[1]?.trim()
   const num = (s?: string) => (s ? Number(s.replace(/[,，]/g, '')) : undefined)
   const date = (s?: string) => s?.replace(/[年月/.]/g, '-').replace(/日/, '')
-  const amt = g(/(?:总金额|合同金额|总价)[^0-9]{0,12}([\d,，.]+)\s*(万)?元/)
-  const wan = /(?:总金额|合同金额|总价)[^0-9]{0,12}[\d,，.]+\s*万元/.test(text)
+  // 「万」必须来自同一处金额匹配，不能用全文再搜一遍：否则「总价 100 元」会被后文「合同金额 10 万元」放大 1 万倍
+  const am = /(?:总金额|合同金额|总价)[^0-9]{0,12}([\d,，.]+)\s*(万)?元/.exec(text)
   const lawLine = g(/适用([^。\n]{2,30}?法律)/)
   return {
     partyA: g(/甲方[^：:\n]{0,6}[：:][ \t]*([^\n]+?)(?=[ \t]{2,}|\n|$)/), partyB: g(/乙方[^：:\n]{0,6}[：:][ \t]*([^\n]+?)(?=[ \t]{2,}|\n|$)/),
-    amount: amt ? (num(amt)! * (wan ? 10000 : 1)) : undefined, currency: /美元|USD/.test(text) ? 'USD' : '人民币',
+    amount: am ? (num(am[1])! * (am[2] ? 10000 : 1)) : undefined, currency: /美元|USD/.test(text) ? 'USD' : '人民币',
     signDate: date(g(/签订日期[：:]\s*(\d{4}[-年/.]\d{1,2}[-月/.]\d{1,2})/)),
     startDate: date(g(/自\s*(\d{4}[-年/.]\d{1,2}[-月/.]\d{1,2})日?\s*起/)), endDate: date(g(/至\s*(\d{4}[-年/.]\d{1,2}[-月/.]\d{1,2})日?\s*止/)),
     paymentTerms: g(/付款方式\s*\n([^\n]+)/)?.split('甲方应于合同生效后')[0] || g(/(?:\n|。)([^\n。]*付款[^\n。]*)/),
