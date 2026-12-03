@@ -1,5 +1,13 @@
 import type { Contract, Facts, Rule, Finding, Verdict } from './types'
 
+/** 仅在明确币种/金额以美元计价时记为 USD，避免「不得以美元结算」一类否定句误判。 */
+function detectCurrency(text: string): string {
+  if (/(?:币种|货币|计价)[^。\n]{0,12}(?:美元|USD)/i.test(text)) return 'USD'
+  if (/(?:总金额|合同金额|总价)[^。\n]{0,24}(?:美元|USD)/i.test(text)) return 'USD'
+  if (/(?:USD|美元)\s*[\d,，.]+|[\d,，.]+\s*(?:美元|USD)/i.test(text)) return 'USD'
+  return '人民币'
+}
+
 /** 本地规则式要素提取（JEV 离线回退）。 */
 export function localExtract(text: string): Facts {
   const g = (re: RegExp) => text.match(re)?.[1]?.trim()
@@ -16,7 +24,7 @@ export function localExtract(text: string): Facts {
   const lawLine = g(/适用([^。\n]{2,30}?法律)/)
   return {
     partyA: g(/甲方[^：:\n]{0,6}[：:][ \t]*([^\n]+?)(?=[ \t]{2,}|\s+乙方[：:]|\n|$)/), partyB: g(/乙方[^：:\n]{0,6}[：:][ \t]*([^\n]+?)(?=[ \t]{2,}|\s+甲方[：:]|\n|$)/),
-    amount: am ? (num(am[1])! * (am[2] ? 10000 : 1)) : undefined, currency: /美元|USD/.test(text) ? 'USD' : '人民币',
+    amount: am ? (num(am[1])! * (am[2] ? 10000 : 1)) : undefined, currency: detectCurrency(text),
     signDate: date(g(/签订日期[：:]\s*(\d{4}[-年/.]\d{1,2}[-月/.]\d{1,2})/)),
     startDate: date(g(/自\s*(\d{4}[-年/.]\d{1,2}[-月/.]\d{1,2})日?\s*起/)), endDate: date(g(/至\s*(\d{4}[-年/.]\d{1,2}[-月/.]\d{1,2})日?\s*止/)),
     paymentTerms: g(/付款方式\s*\n([^\n]+)/)?.split('甲方应于合同生效后')[0] || g(/(?:\n|。)([^\n。]*付款[^\n。]*)/),
