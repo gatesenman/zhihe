@@ -9,7 +9,7 @@ export function localExtract(text: string): Facts {
   const am = /(?:总金额|合同金额|总价)[^0-9]{0,12}([\d,，.]+)\s*(万)?元/.exec(text)
   const lawLine = g(/适用([^。\n]{2,30}?法律)/)
   return {
-    partyA: g(/甲方[^：:\n]{0,6}[：:][ \t]*([^\n]+?)(?=[ \t]{2,}|\n|$)/), partyB: g(/乙方[^：:\n]{0,6}[：:][ \t]*([^\n]+?)(?=[ \t]{2,}|\n|$)/),
+    partyA: g(/甲方[^：:\n]{0,6}[：:][ \t]*([^\n]+?)(?=[ \t]{2,}|\s+乙方[：:]|\n|$)/), partyB: g(/乙方[^：:\n]{0,6}[：:][ \t]*([^\n]+?)(?=[ \t]{2,}|\s+甲方[：:]|\n|$)/),
     amount: am ? (num(am[1])! * (am[2] ? 10000 : 1)) : undefined, currency: /美元|USD/.test(text) ? 'USD' : '人民币',
     signDate: date(g(/签订日期[：:]\s*(\d{4}[-年/.]\d{1,2}[-月/.]\d{1,2})/)),
     startDate: date(g(/自\s*(\d{4}[-年/.]\d{1,2}[-月/.]\d{1,2})日?\s*起/)), endDate: date(g(/至\s*(\d{4}[-年/.]\d{1,2}[-月/.]\d{1,2})日?\s*止/)),
