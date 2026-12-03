@@ -27,7 +27,7 @@ export function localExtract(text: string): Facts {
     amount: am ? (num(am[1])! * (am[2] ? 10000 : 1)) : undefined, currency: detectCurrency(text),
     signDate: date(g(/签订日期[：:]\s*(\d{4}[-年/.]\d{1,2}[-月/.]\d{1,2})/)),
     startDate: date(g(/自\s*(\d{4}[-年/.]\d{1,2}[-月/.]\d{1,2})日?\s*起/)), endDate: date(g(/至\s*(\d{4}[-年/.]\d{1,2}[-月/.]\d{1,2})日?\s*止/)),
-    paymentTerms: g(/付款方式\s*\n([^\n]+)/)?.split('甲方应于合同生效后')[0] || g(/(?:\n|。)([^\n。]*付款[^\n。]*)/),
+    paymentTerms: (g(/付款方式[：:\s]*\n?([^\n]+)/) || g(/(?:^|\n|。)([^\n。]*付款[^\n。]*)/))?.trim(),
     prepaymentRatio: num(g(/(\d+)%\s*作为预付款/)) ?? num(g(/预付\s*(\d+)%/)),
     penaltyRate: num(g(/合同总额\s*(\d+)%\s*的违约金/)),
     liabilityCap: g(/([^。\n]*(?:为上限|不超过合同总额[^。\n]*))/),
