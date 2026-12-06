@@ -41,7 +41,6 @@ npm run dev
 npm run build
 ```
 
-Los comandos de prueba están en `README.original.md`. Las claves de prueba deben pasarse solo mediante variables de entorno.
 
 ## Stack tecnológico
 
@@ -51,10 +50,6 @@ Los comandos de prueba están en `README.original.md`. Las claves de prueba debe
 - TypeScript
 - mammoth
 - pdf-parse
-
-## Documentación
-
-- [README original (comandos de prueba)](README.original.md)
 
 ## Contribuir
 

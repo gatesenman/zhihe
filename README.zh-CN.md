@@ -41,7 +41,7 @@ npm run dev
 npm run build
 ```
 
-测试命令见 `README.original.md`。测试用密钥只能通过环境变量传入。
+测试用密钥只能通过环境变量传入。
 
 ## 技术栈
 
@@ -51,10 +51,6 @@ npm run build
 - TypeScript
 - mammoth
 - pdf-parse
-
-## 相关文档
-
-- [原始说明（含测试命令）](README.original.md)
 
 ## 贡献
 

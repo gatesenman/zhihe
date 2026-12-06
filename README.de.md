@@ -41,7 +41,6 @@ npm run dev
 npm run build
 ```
 
-Testbefehle stehen in `README.original.md`. Testschlüssel dürfen nur über Umgebungsvariablen übergeben werden.
 
 ## Technik
 
@@ -51,10 +50,6 @@ Testbefehle stehen in `README.original.md`. Testschlüssel dürfen nur über Umg
 - TypeScript
 - mammoth
 - pdf-parse
-
-## Dokumentation
-
-- [Original-README (Testbefehle)](README.original.md)
 
 ## Mitwirken
 
