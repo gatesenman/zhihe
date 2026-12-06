@@ -41,7 +41,6 @@ npm run dev
 npm run build
 ```
 
-試験コマンドは `README.original.md` にあります。試験用キーは環境変数経由でのみ渡してください。
 
 ## 技術スタック
 
@@ -51,10 +50,6 @@ npm run build
 - TypeScript
 - mammoth
 - pdf-parse
-
-## 関連ドキュメント
-
-- [元の README（テストコマンド）](README.original.md)
 
 ## 貢献
 

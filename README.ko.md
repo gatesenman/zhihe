@@ -41,7 +41,6 @@ npm run dev
 npm run build
 ```
 
-테스트 명령은 `README.original.md`에 있습니다. 테스트 키는 환경 변수로만 전달해야 합니다.
 
 ## 기술 스택
 
@@ -51,10 +50,6 @@ npm run build
 - TypeScript
 - mammoth
 - pdf-parse
-
-## 관련 문서
-
-- [원본 README(테스트 명령)](README.original.md)
 
 ## 기여
 

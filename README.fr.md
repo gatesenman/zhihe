@@ -41,7 +41,6 @@ npm run dev
 npm run build
 ```
 
-Les commandes de test sont dans `README.original.md`. Les clés de test doivent être passées uniquement via des variables d'environnement.
 
 ## Pile technique
 
@@ -51,10 +50,6 @@ Les commandes de test sont dans `README.original.md`. Les clés de test doivent 
 - TypeScript
 - mammoth
 - pdf-parse
-
-## Documentation
-
-- [README d'origine (commandes de test)](README.original.md)
 
 ## Contribution
 

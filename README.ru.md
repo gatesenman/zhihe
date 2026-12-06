@@ -41,7 +41,6 @@ npm run dev
 npm run build
 ```
 
-Команды тестов находятся в `README.original.md`. Тестовые ключи нужно передавать только через переменные окружения.
 
 ## Технологии
 
@@ -51,10 +50,6 @@ npm run build
 - TypeScript
 - mammoth
 - pdf-parse
-
-## Документация
-
-- [Исходный README (тестовые команды)](README.original.md)
 
 ## Участие
 

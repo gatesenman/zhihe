@@ -41,7 +41,7 @@ npm run dev
 npm run build
 ```
 
-Test commands are in `README.original.md`. Test keys must be passed via environment variables only.
+Pass test keys via environment variables only.
 
 ## Tech stack
 
@@ -51,10 +51,6 @@ Test commands are in `README.original.md`. Test keys must be passed via environm
 - TypeScript
 - mammoth
 - pdf-parse
-
-## Documentation
-
-- [Original README (test commands)](README.original.md)
 
 ## Contributing
 
