@@ -1,3 +1,4 @@
+import { createRequire } from 'module';
 import { app, BrowserWindow, ipcMain, dialog, nativeTheme, utilityProcess } from 'electron'
 import { join, extname, basename } from 'path'
 import { promises as fs, readFileSync, writeFileSync, existsSync, mkdirSync, renameSync } from 'fs'
@@ -127,3 +128,24 @@ ipcMain.handle('e2e:quit', () => { setTimeout(() => app.quit(), 300); return tru
 
 app.whenReady().then(create)
 app.on('window-all-closed', () => app.quit())
+
+/* gatesenman: version-check + online-update + copyright */
+try {
+  const __gsuRequire = createRequire(import.meta.url);
+  const __gsu = __gsuRequire("./gatesenmanUpdateBridge.cjs");
+  const __electron = __gsuRequire('electron');
+  const __pkg = __gsuRequire("../package.json");
+  __gsu.registerGatesenmanUpdates({
+    app: __electron.app,
+    Menu: __electron.Menu,
+    dialog: __electron.dialog,
+    shell: __electron.shell,
+    ipcMain: __electron.ipcMain,
+    owner: 'gatesenman',
+    repo: "zhihe",
+    productName: __pkg.productName || __pkg.name || "zhihe",
+  });
+} catch (e) {
+  console.warn('[gatesenman-update] bridge failed', e);
+}
+
